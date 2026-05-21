@@ -1,0 +1,63 @@
+@model FilmArsivApp.Models.Film
+
+@{
+    ViewData["Title"] = "Yeni Film Ekle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm p-4">
+            <h2 class="mb-4">Yeni Film Ekle</h2>
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FilmAdi" class="form-label fw-bold"></label>
+                    <input asp-for="FilmAdi" class="form-control" placeholder="Örn: Inception" />
+                    <span asp-validation-for="FilmAdi" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Tur" class="form-label fw-bold"></label>
+                    <input asp-for="Tur" class="form-control" placeholder="Örn: Bilim Kurgu, Aksiyon" />
+                    <span asp-validation-for="Tur" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Yonetmen" class="form-label fw-bold"></label>
+                    <input asp-for="Yonetmen" class="form-control" placeholder="Örn: Christopher Nolan" />
+                    <span asp-validation-for="Yonetmen" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="YayinYili" class="form-label fw-bold"></label>
+                        <input asp-for="YayinYili" class="form-control" type="number" placeholder="Örn: 2010" />
+                        <span asp-validation-for="YayinYili" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Puan" class="form-label fw-bold"></label>
+                        <input asp-for="Puan" class="form-control" type="number" step="0.1" min="0" max="10" placeholder="Örn: 8.8" />
+                        <span asp-validation-for="Puan" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Afiş Seç</label>
+                    <input type="file" name="afisDosyasi" class="form-control" accept="image/*" />
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Geri Dön</a>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

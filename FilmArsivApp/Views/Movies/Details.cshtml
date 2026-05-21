@@ -1,0 +1,51 @@
+@model FilmArsivApp.Models.Film
+
+@{
+    ViewData["Title"] = "Film Detayları";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm p-4">
+            <h2 class="mb-4">Film Detayları</h2>
+
+            <div class="row mb-4">
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    @if (!string.IsNullOrEmpty(Model.AfisYolu))
+                    {
+                        <img src="@Model.AfisYolu" class="movie-poster-large" alt="@Model.FilmAdi" />
+                    }
+                    else
+                    {
+                        <div class="movie-poster-large d-flex align-items-center justify-content-center text-muted border border-secondary text-center py-5" style="min-height: 250px;">Afiş Yok</div>
+                    }
+                </div>
+                <div class="col-md-8">
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FilmAdi)</dt>
+                        <dd class="col-sm-8 fw-bold">@Model.FilmAdi</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Tur)</dt>
+                        <dd class="col-sm-8">@Model.Tur</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Yonetmen)</dt>
+                        <dd class="col-sm-8">@Model.Yonetmen</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.YayinYili)</dt>
+                        <dd class="col-sm-8">@Model.YayinYili</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Puan)</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-warning text-dark">@Model.Puan / 10</span>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between border-top pt-3">
+                <a asp-action="Index" class="btn btn-outline-secondary">Geri Dön</a>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning text-dark">Düzenle</a>
+            </div>
+        </div>
+    </div>
+</div>
